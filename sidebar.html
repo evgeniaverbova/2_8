@@ -1,0 +1,22 @@
+<template x-if="accessToken">
+<div class="sidebar p-4 bg-gray-50 border-r border-gray-200 flex flex-col">
+<h2 class="text-xl font-bold mb-4 text-gray-900">Rooms</h2>
+<div class="room-list px-2 flex-1">
+<ul class="sidebar-list space-y-1">
+<template x-for="room in rooms" :key="room.roomId">
+<li
+@click="switchRoom(room.roomId)"
+:class="{ 'active': room.roomId === roomId }"
+class="cursor-pointer rounded-lg text-sm text-gray-800">
+<span x-text="room.name || room.roomId"></span>
+</li>
+</template>
+</ul>
+</div>
+<div class="mt-4">
+<input x-model="newRoomName" placeholder="New room name" class="border border-gray-300 p-2 w-full mb-2 rounded text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+<button @click="createRoom()" class="bg-indigo-500 text-white p-2 w-full rounded text-sm font-medium hover:bg-indigo-600 transition">Create Room</button>
+<p x-show="newRoomId" class="text-xs text-gray-600 mt-1">Room ID: <span x-text="newRoomId"></span></p>
+</div>
+</div>
+</template>
